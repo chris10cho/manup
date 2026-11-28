@@ -47,18 +47,27 @@ function carryProgress(fresh: PlanExercise, old: PlanExercise | undefined): Plan
  * - an older built-in program (seed-N) is replaced by the current one, keeping progress per slot
  * - programs imported from the trainer (non-seed ids) are left alone
  */
-export function migrate(s: AppState): AppState {
+export function migrate(s: AppState, seed: Program = SEED_PROGRAM): AppState {
   if ((s.version ?? 1) < STATE_VERSION) return freshState()
   const old = s.program
-  if (!old.id.startsWith('seed-') || old.id === SEED_PROGRAM.id) return s
-  const days = SEED_PROGRAM.days.map((d) => {
+  if (!old.id.startsWith('seed-') || old.id === seed.id) return s
+  // A trainer update sets the targets itself; keep history and the current week.
+  if (seed.replacesProgress) {
+    return {
+      ...s,
+      profile: { ...s.profile, goals: SEED_PROFILE.goals },
+      program: { ...seed, week: old.week },
+      active: null,
+    }
+  }
+  const days = seed.days.map((d) => {
     const prev = old.days.find((x) => x.id === d.id)
     return { ...d, exercises: d.exercises.map((e, i) => carryProgress(e, prev?.exercises[i])) }
   })
   return {
     ...s,
     profile: { ...s.profile, goals: SEED_PROFILE.goals },
-    program: { ...SEED_PROGRAM, days, week: old.week },
+    program: { ...seed, days, week: old.week },
     active: null,
   }
 }

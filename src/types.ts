@@ -109,6 +109,8 @@ export interface Program {
   /** how many days of the current cycle have been finished */
   cycleDone: number
   days: PlanDay[]
+  /** Trainer update: when this built-in program arrives, its targets replace the phone's (history and week are kept). */
+  replacesProgress?: boolean
   /** things you do outside the app that shape the week */
   outside?: { when: string; label: string }[]
   notes: string[]

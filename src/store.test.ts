@@ -35,12 +35,22 @@ describe('migrate', () => {
         : d,
     )
     const stale = { ...s, program: { ...s.program, id: 'seed-3', week: 3, days } }
-    const out = migrate(stale)
+    const out = migrate(stale, { ...SEED_PROGRAM, replacesProgress: false })
     const fl = out.program.days[0].exercises.find((e) => e.skill === 'fl')!
     expect(out.program.id).toBe(SEED_PROGRAM.id)
     expect(out.program.week).toBe(3)
     expect(fl.level).toBe(1)
     expect(fl.target).toBe(9)
+  })
+  it('a trainer update replaces targets but keeps history, week and data', () => {
+    const s = freshState()
+    const days = s.program.days.map((d) => ({ ...d, exercises: d.exercises.map((e) => ({ ...e, target: 1 })) }))
+    const stale = { ...s, sessions: [{ id: 'a' } as Session], program: { ...s.program, id: 'seed-6', week: 2, days } }
+    const out = migrate(stale, { ...SEED_PROGRAM, replacesProgress: true })
+    expect(out.sessions).toHaveLength(1)
+    expect(out.program.week).toBe(2)
+    expect(out.program.id).toBe(SEED_PROGRAM.id)
+    expect(out.program.days[0].exercises.find((e) => e.skill === 'fl')!.target).toBe(10)
   })
   it('leaves a trainer-imported program alone and does nothing when current', () => {
     const s = freshState()
@@ -98,6 +108,10 @@ describe('random variations', () => {
     expect(pickVariation(['a', 'b', 'c'], new Set(['a', 'b']), seq(0.99))).toBe('c')
     expect(pickVariation(['a'], new Set(['a']), seq(0))).toBe('a')
   })
+  it('keeps regular push-ups free of the harder clock push-up', () => {
+    const push = SEED_PROGRAM.days[1].exercises.find((e) => e.label === 'Push-up (random variation)')!
+    expect(push.pool).not.toContain('Clock_Push-Up')
+  })
   it('never repeats last time\'s pick for a slot', () => {
     let s = freshState()
     const pullSlot = s.program.days[0].exercises.findIndex((e) => e.label === 'Pull-up (random grip)')
@@ -132,12 +146,13 @@ describe('random variations', () => {
 describe('finishing calisthenics sessions', () => {
   it('calibrates a pool slot from the first session, then progresses by 1 rep', () => {
     let s = freshState()
-    const slot = s.program.days[0].exercises.findIndex((e) => e.label === 'Pull-up (random grip)')
-    s = doDay(s, 'd0', (sl, t) => (sl === slot ? 11 : t)).state
-    expect(s.program.days[0].exercises[slot].target).toBe(11)
-    expect(s.program.days[0].exercises[slot].calibrate).toBe(false)
-    s = doDay(s, 'd0').state
-    expect(s.program.days[0].exercises[slot].target).toBe(12)
+    const slot = s.program.days[1].exercises.findIndex((e) => e.label === 'Push-up (random variation)')
+    expect(s.program.days[1].exercises[slot].calibrate).toBe(true)
+    s = doDay(s, 'd1', (sl, t) => (sl === slot ? 18 : t)).state
+    expect(s.program.days[1].exercises[slot].target).toBe(18)
+    expect(s.program.days[1].exercises[slot].calibrate).toBe(false)
+    s = doDay(s, 'd1').state
+    expect(s.program.days[1].exercises[slot].target).toBe(19)
   })
   it('levels up a ladder and applies the new level to the same skill on other days', () => {
     let s = freshState()

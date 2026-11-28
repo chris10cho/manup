@@ -72,7 +72,8 @@ const LSIT = ['X_Tuck_LSit', 'X_One_Leg_LSit', 'X_LSit']
 // ---- random pools ----
 const PULL = ['Pullups', 'X_Wide_Pullup', 'Chin-Up', 'X_Neutral_Pullup', 'Mixed_Grip_Chin']
 const PULL_CHALLENGE = ['Side_To_Side_Chins', 'X_Explosive_Pullup', 'X_LSit_Pullup', 'X_Slow_Negative_Pullup']
-const PUSH = ['Pushups', 'Push-Up_Wide', 'Push-Ups_-_Close_Triceps_Position', 'Decline_Push-Up', 'Clock_Push-Up']
+// Similar difficulty only: clock push-ups are harder and live in PUSH_CHALLENGE (week 1 lesson).
+const PUSH = ['Pushups', 'Push-Up_Wide', 'Push-Ups_-_Close_Triceps_Position', 'Decline_Push-Up']
 const PUSH_CHALLENGE = ['Plyo_Push-up', 'X_Archer_Pushup', 'Clock_Push-Up']
 const LEGS = ['Split_Squats', 'Crossover_Reverse_Lunge', 'Bodyweight_Walking_Lunge', 'Freehand_Jump_Squat']
 const CORE = ['Reverse_Crunch', 'Dead_Bug', 'Jackknife_Sit-Up', 'Scissor_Kick']
@@ -104,16 +105,14 @@ const days: PlanDay[] = [
     focus: 'Front lever, pull-ups, hanging core',
     exercises: [
       warmup('Scapular_Pull-Up', 2, 10, 'reps', 'Warm-up. Shoulders down and back, arms straight.'),
-      ladder('fl', FL, 0, 5, 8, 'sec', 90, 15, 6, 1, {
+      ladder('fl', FL, 0, 5, 10, 'sec', 90, 15, 6, 1, {
         label: 'Front lever hold',
         note: 'Skill first, while fresh. Flat back, straight arms. Log the seconds held with good form.',
       }),
-      ladder('fl-row', FL_ROW, 0, 4, 5, 'reps', 120, 10, 4, 1, { label: 'Front lever row' }),
-      pool('Pull-up (random grip)', PULL, 4, 8, 90, {
-        note: 'Type the reps you actually did on the first session. That sets your target.',
-      }),
-      pool('Pull-up challenge (random)', PULL_CHALLENGE, 3, 4, 120),
-      ladder('hang-core', HANG_CORE, 1, 3, 8, 'reps', 60, 12, 6, 1, {
+      ladder('fl-row', FL_ROW, 0, 4, 6, 'reps', 120, 10, 4, 1, { label: 'Front lever row' }),
+      pool('Pull-up (random grip)', PULL, 4, 8, 90, { calibrate: false }),
+      pool('Pull-up challenge (random)', PULL_CHALLENGE, 3, 4, 120, { calibrate: false }),
+      ladder('hang-core', HANG_CORE, 1, 3, 10, 'reps', 60, 12, 6, 1, {
         label: 'Hanging leg raise',
         note: 'If your feet hit the door frame, bend the knees.',
       }),
@@ -129,18 +128,20 @@ const days: PlanDay[] = [
     exercises: [
       stretch('Wrist_Circles', 1, 30, 'Wrist prep. Planche work loads the wrists hard.'),
       stretch('Kneeling_Forearm_Stretch', 1, 30),
-      ladder('planche', PLANCHE, 0, 4, 15, 'sec', 90, 25, 6, 2, {
+      ladder('planche', PLANCHE, 0, 4, 17, 'sec', 90, 25, 6, 2, {
         label: 'Planche',
         note: 'Skill first, while fresh. Straight arms, shoulders pushed forward past the hands.',
       }),
-      { ...base('X_PPPU', 3, 6, 'reps', 90), calibrate: true },
+      { ...base('X_PPPU', 3, 6, 'reps', 90), calibrate: false },
       {
         ...base('X_Pike_Pushup_Elevated', 3, 8, 'reps', 90),
-        calibrate: true,
+        calibrate: false,
         note: 'Shoulder strength for the planche. Feet on a chair, hips high.',
       },
-      pool('Push-up (random variation)', PUSH, 3, 15, 75),
-      pool('Push challenge (random)', PUSH_CHALLENGE, 2, 6, 90),
+      pool('Push-up (random variation)', PUSH, 3, 15, 75, {
+        note: 'Re-calibrating this week: type the reps you actually do on set 1 to 3.',
+      }),
+      pool('Push challenge (random)', PUSH_CHALLENGE, 2, 6, 90, { calibrate: false }),
       stretch('Chest_And_Front_Of_Shoulder_Stretch', 2, 30, 'Per side.'),
     ],
   },
@@ -150,16 +151,19 @@ const days: PlanDay[] = [
     when: 'Wed',
     focus: 'Pistol squat, glute bridges, L-sit, hollow body',
     exercises: [
-      ladder('pistol', PISTOL, 0, 4, 6, 'reps', 90, 10, 4, 1, { label: 'Pistol squat', note: 'Per leg.' }),
-      pool('Legs (random)', LEGS, 3, 12, 60, { note: 'Per leg for lunges and split squats.' }),
+      ladder('lsit', LSIT, 0, 4, 8, 'sec', 60, 20, 8, 2, {
+        label: 'L-sit',
+        note: 'Moved first: after legs you held 5 s, fresh you held 10 s.',
+      }),
+      ladder('pistol', PISTOL, 0, 4, 7, 'reps', 90, 10, 4, 1, { label: 'Pistol squat', note: 'Per leg.' }),
+      pool('Legs (random)', LEGS, 3, 12, 60, { calibrate: false, note: 'Per leg for lunges and split squats.' }),
       {
         ...base('Single_Leg_Glute_Bridge', 3, 12, 'reps', 60),
-        calibrate: true,
+        calibrate: false,
         note: 'Hamstrings and glutes. Per leg. Drive through the heel, pause 1 s at the top.',
       },
-      ladder('lsit', LSIT, 0, 4, 10, 'sec', 60, 20, 8, 2, { label: 'L-sit' }),
-      ladder('hollow', HOLLOW, 1, 3, 20, 'sec', 45, 40, 15, 5, { label: 'Hollow body hold' }),
-      pool('Core (random)', CORE, 3, 12, 45),
+      ladder('hollow', HOLLOW, 1, 3, 25, 'sec', 45, 40, 15, 5, { label: 'Hollow body hold' }),
+      pool('Core (random)', CORE, 3, 12, 45, { calibrate: false }),
       stretch('Seated_Floor_Hamstring_Stretch', 2, 45, 'Pike flexibility. Per side.'),
       stretch('The_Straddle', 2, 45, 'Pancake flexibility.'),
     ],
@@ -173,12 +177,15 @@ const days: PlanDay[] = [
     exercises: [
       warmup('Scapular_Pull-Up', 1, 10, 'reps'),
       stretch('Wrist_Circles', 1, 30),
-      ladder('fl', FL, 0, 4, 8, 'sec', 90, 15, 6, 1, { label: 'Front lever hold' }),
-      ladder('planche', PLANCHE, 0, 3, 15, 'sec', 90, 25, 6, 2, { label: 'Planche' }),
-      ladder('lsit', LSIT, 0, 3, 10, 'sec', 60, 20, 8, 2, { label: 'L-sit' }),
-      pool('Pull-up (random grip)', PULL, 3, 8, 90),
-      pool('Push challenge (random)', PUSH_CHALLENGE, 3, 6, 90),
-      pool('Wildcard (random)', WILDCARD, 3, 10, 60, { note: 'Something different every time. Go hard, keep form.' }),
+      ladder('fl', FL, 0, 4, 10, 'sec', 90, 15, 6, 1, { label: 'Front lever hold' }),
+      ladder('planche', PLANCHE, 0, 3, 17, 'sec', 90, 25, 6, 2, { label: 'Planche' }),
+      ladder('lsit', LSIT, 0, 3, 12, 'sec', 60, 20, 8, 2, { label: 'L-sit' }),
+      pool('Pull-up (random grip)', PULL, 3, 8, 90, { calibrate: false }),
+      pool('Push challenge (random)', PUSH_CHALLENGE, 3, 6, 90, { calibrate: false }),
+      pool('Wildcard (random)', WILDCARD, 3, 10, 60, {
+        calibrate: false,
+        note: 'Something different every time. Go hard, keep form.',
+      }),
     ],
   },
   {
@@ -189,11 +196,11 @@ const days: PlanDay[] = [
     exercises: [
       stretch('Wrist_Circles', 1, 30, 'Easy pace. Breathe slowly, never bounce. Recovery before Saturday climbing.'),
       stretch('Kneeling_Forearm_Stretch', 2, 30),
-      { ...pool('Shoulder stretch (random)', SHOULDER_STRETCH, 2, 30, 10, { calibrate: false }), unit: 'sec' },
+      { ...pool('Shoulder stretch (random)', SHOULDER_STRETCH, 2, 40, 10, { calibrate: false }), unit: 'sec' },
       stretch('Cat_Stretch'),
-      stretch('Seated_Floor_Hamstring_Stretch', 2, 45, 'Pike. Per side.'),
-      stretch('The_Straddle', 2, 45, 'Pancake.'),
-      { ...pool('Hip stretch (random)', HIP_STRETCH, 2, 30, 10, { calibrate: false, note: 'Per side.' }), unit: 'sec' },
+      stretch('Seated_Floor_Hamstring_Stretch', 2, 60, 'Pike. Per side. Week 2: 60 s holds, relax deeper on each exhale.'),
+      stretch('The_Straddle', 2, 60, 'Pancake. 60 s holds.'),
+      { ...pool('Hip stretch (random)', HIP_STRETCH, 2, 40, 10, { calibrate: false, note: 'Per side.' }), unit: 'sec' },
       stretch('Standing_Hamstring_and_Calf_Stretch', 2, 30, 'Per side.'),
       stretch('Childs_Pose', 2, 45),
     ],
@@ -201,7 +208,9 @@ const days: PlanDay[] = [
 ]
 
 export const SEED_PROGRAM: Program = {
-  id: 'seed-6',
+  id: 'seed-7',
+  // Week-2 trainer update built from the week-1 log: these targets replace the phone's.
+  replacesProgress: true,
   outside: [
     { when: 'Sat', label: 'Climbing' },
     { when: 'Sun', label: 'Soccer (morning)' },
@@ -211,6 +220,7 @@ export const SEED_PROGRAM: Program = {
   cycleDone: 0,
   days,
   notes: [
+    'Week 2 update from your week-1 log: front lever holds up to 10 s (you held 8 to 10 s, all 10 s on Thursday); hanging leg raises to 10 (you did 10 every set; toes-to-bar unlocks at 12); clock push-ups moved to the push challenge because they made your regular push-up target too low (re-calibrating this week); L-sit moved to the start of Wednesday (5 s after legs vs 10 s fresh); 60 s pike and pancake holds on Friday (you rated it easy). Log the reps you actually do, not the pre-filled number, so the app can adapt.',
     'Doorframe bar safety: front lever and L-sit pull-ups twist the bar hard. A screw-mounted bar is fine. A bar that hooks over the door trim can tip or pop off under lever torque. If yours is the hook-over kind, keep lever work tucked and test it with care.',
     'Random slots pick a new variation each workout (never the same as last time, and not repeated within a workout). Tap "Shuffle" before your first set to reroll.',
     'Skill ladders move you up automatically. Example: once your tuck front lever holds reach 15 s, you move to advanced tuck at 6 s. A level reached on one day applies to every day.',
