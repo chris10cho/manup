@@ -106,6 +106,8 @@ const curated = [
   ['Plyo_Push-up', 'bodyweight', 'hpush', 'bodyweight'],
   ['Crossover_Reverse_Lunge', 'bodyweight', 'lunge', 'bodyweight'],
   ['Freehand_Jump_Squat', 'bodyweight', 'squat', 'bodyweight'],
+  ['Scissors_Jump', 'bodyweight', 'cardio', 'bodyweight'],
+  ['Push-Ups_With_Feet_Elevated', 'bodyweight', 'hpush', 'bodyweight'],
   ['Reverse_Crunch', 'core', 'core', 'bodyweight'],
   ['Dead_Bug', 'core', 'core', 'bodyweight'],
   ['Jackknife_Sit-Up', 'core', 'core', 'bodyweight'],

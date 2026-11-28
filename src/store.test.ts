@@ -108,8 +108,18 @@ describe('random variations', () => {
     expect(pickVariation(['a', 'b', 'c'], new Set(['a', 'b']), seq(0.99))).toBe('c')
     expect(pickVariation(['a'], new Set(['a']), seq(0))).toBe('a')
   })
+  it('trains chest three days a week and ends Mon-Wed with a short-rest finisher', () => {
+    const chestDays = SEED_PROGRAM.days.filter((d) => d.exercises.some((e) => e.label?.startsWith('Chest')))
+    expect(chestDays.map((d) => d.when)).toEqual(['Mon', 'Tue', 'Thu'])
+    for (const when of ['Mon', 'Tue', 'Wed']) {
+      const fin = SEED_PROGRAM.days.find((d) => d.when === when)!.exercises.find((e) => e.label === 'Finisher (random)')
+      expect(fin?.restSec, when).toBeLessThanOrEqual(20)
+    }
+    const fri = SEED_PROGRAM.days.find((d) => d.when === 'Fri')!
+    expect(fri.exercises.some((e) => e.label === 'Finisher (random)')).toBe(false)
+  })
   it('keeps regular push-ups free of the harder clock push-up', () => {
-    const push = SEED_PROGRAM.days[1].exercises.find((e) => e.label === 'Push-up (random variation)')!
+    const push = SEED_PROGRAM.days[1].exercises.find((e) => e.label === 'Chest push-up (random)')!
     expect(push.pool).not.toContain('Clock_Push-Up')
   })
   it('never repeats last time\'s pick for a slot', () => {
@@ -146,7 +156,7 @@ describe('random variations', () => {
 describe('finishing calisthenics sessions', () => {
   it('calibrates a pool slot from the first session, then progresses by 1 rep', () => {
     let s = freshState()
-    const slot = s.program.days[1].exercises.findIndex((e) => e.label === 'Push-up (random variation)')
+    const slot = s.program.days[1].exercises.findIndex((e) => e.label === 'Chest push-up (random)')
     expect(s.program.days[1].exercises[slot].calibrate).toBe(true)
     s = doDay(s, 'd1', (sl, t) => (sl === slot ? 18 : t)).state
     expect(s.program.days[1].exercises[slot].target).toBe(18)

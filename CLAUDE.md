@@ -10,9 +10,10 @@ Mobile-first workout tracker (React + TypeScript + Vite PWA). Claude is the trai
   2. Planche. (Handstands and handstand push-ups were dropped at the user's request, Nov 2026; do not add them back.)
   3. Core strength (L-sit, hollow body, hanging leg raises).
   4. Flexibility (pike, pancake, shoulders, wrists).
+  - Also (Nov 2026): wants to build CHEST muscle especially, and wants sessions hard enough to sweat (short rests on accessories, conditioning finishers Mon-Wed). Keep skill holds on full rest.
 - Wants training to be fun: pull-up, push-up, legs and core slots pick a random variation each workout.
 - Outside training: climbs Saturday, plays soccer Sunday morning.
-- Weekly layout: Mon pull + front lever, Tue push + planche, Wed legs + core, Thu optional skills + wildcard, Fri flexibility, Sat climb, Sun soccer.
+- Weekly layout: Mon pull + front lever (+ chest), Tue push + planche (chest push-ups), Wed legs + core, Thu optional skills + wildcard, Fri flexibility, Sat climb, Sun soccer.
 - Rules of thumb: no pulling on Friday (grip fresh for Saturday climbing). Legs midweek, away from Sunday soccer. Sessions 45 to 60 min. Skills first in a session, while fresh.
 
 ## Where things are
